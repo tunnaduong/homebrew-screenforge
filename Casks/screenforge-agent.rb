@@ -1,8 +1,8 @@
 cask "screenforge-agent" do
-  version "0.1.0"
-  sha256 "0d52f4b617b60b8e06d6afb0fe1adcc9f3cff61bbd5d7e691b6e866e9582ccec"
+  version "0.1.1"
+  sha256 "6eb3b8bb17c4b025a015a07ed452f27826f82cdb4a9f00e6ca748c5eee89065a"
 
-  url "https://github.com/tunnaduong/screenforge/releases/download/v#{version}/ScreenForge-Agent-#{version}.zip"
+  url "https://github.com/tunnaduong/screenforge/releases/download/agent-v#{version}/ScreenForge-Agent-#{version}.zip"
   name "ScreenForge Agent"
   desc "Background agent that lets your ScreenForge devices control this computer"
   homepage "https://github.com/tunnaduong/screenforge"
