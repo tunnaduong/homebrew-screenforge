@@ -1,8 +1,20 @@
 # Homebrew tap for ScreenForge
 
+On the Mac you want to control:
+
 ```bash
 brew tap tunnaduong/screenforge
+brew install --cask screenforge-agent
+```
+
+The agent runs in the background and starts at every login. Allow Screen Recording and
+Accessibility for "ScreenForge Agent" when macOS asks. When a new device connects, a dialog
+asks you to compare the 6-digit code and allow it.
+
+The macOS client app:
+
+```bash
 brew install --cask screenforge
 ```
 
-The app is not notarized. The cask removes the quarantine attribute after install so it can open.
+Neither app is notarized; the casks remove the quarantine attribute after install so they can open.
