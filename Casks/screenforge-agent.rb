@@ -1,6 +1,6 @@
 cask "screenforge-agent" do
   version "0.1.0"
-  sha256 "a3b697e7b0b41525f2b40f60b93acc95dd115c440f8a79205f8b730877500952"
+  sha256 "0d52f4b617b60b8e06d6afb0fe1adcc9f3cff61bbd5d7e691b6e866e9582ccec"
 
   url "https://github.com/tunnaduong/screenforge/releases/download/v#{version}/ScreenForge-Agent-#{version}.zip"
   name "ScreenForge Agent"
@@ -22,6 +22,8 @@ cask "screenforge-agent" do
         args:           ["--install-service"],
         writable_paths: ["Library/LaunchAgents", "Library/Logs/ScreenForge"],
         writable_base:  :home
+    # Opening the app starts the service outside Homebrew's sandbox, where launchctl is allowed.
+    run "/usr/bin/open", args: ["-g", "-a", "{{appdir}}/ScreenForge Agent.app"], must_succeed: false
   end
 
   uninstall launchctl: "dev.screenforge.agent",
