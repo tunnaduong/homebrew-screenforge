@@ -7,7 +7,7 @@ cask "screenforge" do
   desc "Remote desktop client for ScreenForge agents and VNC servers"
   homepage "https://github.com/tunnaduong/homebrew-screenforge"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "ScreenForge.app"
 
