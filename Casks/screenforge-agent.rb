@@ -15,7 +15,13 @@ cask "screenforge-agent" do
   # LaunchAgent (runs at login, restarted if it stops; pairing requests appear as a dialog).
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ScreenForge Agent.app"]
-    run "ScreenForge Agent.app/Contents/MacOS/screenforge-agent", base: :appdir, args: ["--install-service"]
+    mkdir_p "Library/LaunchAgents", base: :home
+    mkdir_p "Library/Logs/ScreenForge", base: :home
+    run "ScreenForge Agent.app/Contents/MacOS/screenforge-agent",
+        base:           :appdir,
+        args:           ["--install-service"],
+        writable_paths: ["Library/LaunchAgents", "Library/Logs/ScreenForge"],
+        writable_base:  :home
   end
 
   uninstall launchctl: "dev.screenforge.agent",
