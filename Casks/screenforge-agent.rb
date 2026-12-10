@@ -11,8 +11,9 @@ cask "screenforge-agent" do
 
   app "ScreenForge Agent.app"
 
-  # Ad-hoc signed and not notarized: clear quarantine, then start the agent as a per-user
-  # LaunchAgent (runs at login, restarted if it stops; pairing requests appear as a dialog).
+  # Ad-hoc signed and not notarized: clear quarantine, then register the per-user LaunchAgent
+  # (runs at login, restarted if it stops; pairing requests appear as a dialog). Homebrew's install
+  # sandbox does not allow starting it, so opening the app once starts it right away.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ScreenForge Agent.app"]
     mkdir_p "Library/LaunchAgents", base: :home
@@ -22,8 +23,6 @@ cask "screenforge-agent" do
         args:           ["--install-service"],
         writable_paths: ["Library/LaunchAgents", "Library/Logs/ScreenForge"],
         writable_base:  :home
-    # Opening the app starts the service outside Homebrew's sandbox, where launchctl is allowed.
-    run "/usr/bin/open", args: ["-g", "-a", "{{appdir}}/ScreenForge Agent.app"], must_succeed: false
   end
 
   uninstall launchctl: "dev.screenforge.agent",
@@ -35,7 +34,8 @@ cask "screenforge-agent" do
   ]
 
   caveats <<~EOS
-    ScreenForge Agent now runs in the background and starts at every login.
+    ScreenForge Agent runs in the background and starts at every login. Start it now with:
+      open -a "ScreenForge Agent"
     The first time, macOS asks for Screen Recording and Accessibility for "ScreenForge Agent":
     allow both in System Settings → Privacy & Security.
     When a new device connects, a dialog asks you to compare the 6-digit code and allow it.

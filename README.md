@@ -5,6 +5,7 @@ On the Mac you want to control:
 ```bash
 brew tap tunnaduong/screenforge
 brew install --cask screenforge-agent
+open -a "ScreenForge Agent"   # start now; afterwards it starts at every login
 ```
 
 The agent runs in the background and starts at every login. Allow Screen Recording and
