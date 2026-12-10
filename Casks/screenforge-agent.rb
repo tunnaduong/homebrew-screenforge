@@ -4,7 +4,7 @@ cask "screenforge-agent" do
 
   url "https://github.com/tunnaduong/screenforge/releases/download/v#{version}/ScreenForge-Agent-#{version}.zip"
   name "ScreenForge Agent"
-  desc "Background agent that lets your ScreenForge devices control this Mac"
+  desc "Background agent that lets your ScreenForge devices control this computer"
   homepage "https://github.com/tunnaduong/screenforge"
 
   depends_on macos: :sonoma
@@ -13,11 +13,9 @@ cask "screenforge-agent" do
 
   # Ad-hoc signed and not notarized: clear quarantine, then start the agent as a per-user
   # LaunchAgent (runs at login, restarted if it stops; pairing requests appear as a dialog).
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/ScreenForge Agent.app"]
-    system_command "#{appdir}/ScreenForge Agent.app/Contents/MacOS/screenforge-agent",
-                   args: ["--install-service"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ScreenForge Agent.app"]
+    run "ScreenForge Agent.app/Contents/MacOS/screenforge-agent", base: :appdir, args: ["--install-service"]
   end
 
   uninstall launchctl: "dev.screenforge.agent",
