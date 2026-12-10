@@ -12,9 +12,8 @@ cask "screenforge" do
   app "ScreenForge.app"
 
   # The app is ad-hoc signed and not notarized, so Gatekeeper would block the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/ScreenForge.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ScreenForge.app"]
   end
 
   zap trash: [
