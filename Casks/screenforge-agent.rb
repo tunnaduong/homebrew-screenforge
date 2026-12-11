@@ -1,6 +1,6 @@
 cask "screenforge-agent" do
-  version "0.1.1"
-  sha256 "6eb3b8bb17c4b025a015a07ed452f27826f82cdb4a9f00e6ca748c5eee89065a"
+  version "0.1.2"
+  sha256 "d96103ab832d2070b2b3c62f0ad802b65cad8c2904a8976f78a8085037cc0b89"
 
   url "https://github.com/tunnaduong/screenforge/releases/download/agent-v#{version}/ScreenForge-Agent-#{version}.zip"
   name "ScreenForge Agent"
